@@ -11,14 +11,127 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: { blue: "#0a4f8f", red: "#c62828", gold: "#f3b32c" }
+                        brand: { blue: "#0a4f8f", red: "#183b5b", gold: "#cfae52" }
                     },
-                    fontFamily: { sans: ["Inter","system-ui","Segoe UI","Roboto","Helvetica","Arial"] }
+                    fontFamily: {
+                        sans: ["Inter","system-ui","Segoe UI","Roboto","Helvetica","Arial"],
+                        collegiate: ["Roboto Slab","Georgia","serif"]
+                    }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Slab:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .ics-wordmark {
+            text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 6px 16px rgba(10,79,143,.16);
+        }
+
+        .campus-title-main {
+            -webkit-text-stroke: 1px rgba(24,59,91,.18);
+            text-shadow: 0 2px 0 rgba(207,174,82,.32), 0 12px 24px rgba(24,59,91,.14);
+        }
+
+        .btn-primary {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            border: 1px solid rgba(207,174,82,.86);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,0) 42%),
+                linear-gradient(135deg, #0b5fa8 0%, #0a4f8f 46%, #123d68 100%);
+            color: #fff;
+            letter-spacing: .01em;
+            box-shadow:
+                0 12px 24px rgba(10,79,143,.28),
+                inset 0 1px 0 rgba(255,255,255,.22),
+                inset 0 -1px 0 rgba(7,36,68,.28);
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+        }
+
+        .btn-primary::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 5px;
+            background: linear-gradient(180deg, #f1dc99, #cfae52);
+            z-index: -1;
+        }
+
+        .btn-primary::after {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            border-radius: inherit;
+            background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,.18) 36%, transparent 62%);
+            transform: translateX(-115%);
+            transition: transform .45s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            border-color: rgba(241,220,153,1);
+            box-shadow:
+                0 16px 32px rgba(10,79,143,.36),
+                inset 0 1px 0 rgba(255,255,255,.26),
+                inset 0 -1px 0 rgba(7,36,68,.25);
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(115%);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow:
+                0 8px 16px rgba(10,79,143,.26),
+                inset 0 1px 3px rgba(7,36,68,.3);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 3px solid rgba(207,174,82,.34);
+            outline-offset: 3px;
+        }
+
+        .section-title-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            max-width: 100%;
+            border-left: 5px solid #cfae52;
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(90deg, rgba(207,174,82,.14), rgba(10,79,143,.06));
+            padding: .6rem 1rem .6rem .85rem;
+            color: #183b5b;
+            box-shadow: 0 10px 24px rgba(24,59,91,.08);
+        }
+
+        .section-title-badge::after {
+            content: "";
+            position: absolute;
+            left: .85rem;
+            right: 1rem;
+            bottom: .45rem;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #cfae52, rgba(207,174,82,0));
+        }
+
+        .title-kicker {
+            display: block;
+            margin-bottom: .35rem;
+            color: #cfae52;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+    </style>
     <link rel="icon" type="image/png" href="assets/logo.jpeg">
 </head>
 <body class="font-sans text-slate-800 bg-white">
@@ -26,11 +139,11 @@
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4">
         <div class="h-14 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
-                <img src="assets/logo.jpeg" class="h-14" alt="">
-                <span class="font-extrabold text-brand-blue">ICS</span>
+            <a href="#" class="flex min-w-0 items-center gap-2 sm:gap-3">
+                <img src="assets/logo.jpeg" class="h-12 sm:h-14 shrink-0" alt="">
+                <span class="ics-wordmark font-collegiate text-lg sm:text-xl font-black uppercase tracking-[0.12em] text-brand-blue leading-none whitespace-nowrap">ICS Guatemala</span>
             </a>
-            <nav class="hidden md:flex items-center gap-6 font-semibold">
+            <nav class="hidden lg:flex items-center gap-6 font-semibold">
                 <a href="#home" class="hover:text-brand-blue">Home</a>
                 <a href="#school" class="hover:text-brand-blue">Our School</a>
                 <a href="#levels" class="hover:text-brand-blue">Academic Offer</a>
@@ -39,13 +152,13 @@
                 <a href="#opportunities" class="hover:text-brand-blue">Opportunities</a>
                 <a href="#visit" class="hover:text-brand-blue">Visit</a>
                 <a href="#contact" class="hover:text-brand-blue">Contact</a>
-                <a href="#apply" class="px-3 py-1.5 rounded-md bg-brand-gold text-white hover:opacity-90">Apply</a>
+                <a href="#apply" class="btn-primary px-3 py-1.5 rounded-md font-semibold">Apply</a>
             </nav>
-            <button id="menuBtn" class="md:hidden p-2 rounded-md border hover:bg-slate-50" aria-label="menu">
+            <button id="menuBtn" class="lg:hidden p-2 rounded-md border hover:bg-slate-50" aria-label="menu">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
             </button>
         </div>
-        <div id="mobileNav" class="md:hidden hidden border-t pb-4">
+        <div id="mobileNav" class="lg:hidden hidden border-t pb-4">
             <a href="#home" class="block py-3 font-semibold">Home</a>
             <a href="#school" class="block py-3 font-semibold">Our School</a>
             <a href="#levels" class="block py-3 font-semibold">Academic Offer</a>
@@ -54,7 +167,7 @@
             <a href="#opportunities" class="block py-3 font-semibold">Opportunities</a>
             <a href="#visit" class="block py-3 font-semibold">Visit</a>
             <a href="#contact" class="hover:text-brand-blue">Contact</a>
-            <a href="#apply" class="block mt-2 text-center px-4 py-2 rounded-md bg-brand-gold text-white font-semibold">Apply</a>
+            <a href="#apply" class="btn-primary mt-2 w-full px-4 py-2 rounded-md font-semibold">Apply</a>
         </div>
     </div>
 </header>
@@ -70,7 +183,7 @@
             <h1 class="mt-3 text-4xl md:text-6xl font-extrabold leading-tight">Educating and developing the whole person for the glory of God</h1>
             <p class="mt-4 text-white/90">Faith, character and academic excellence in a caring, bilingual environment.</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="#apply" class="px-6 py-3 rounded-lg bg-brand-gold text-slate-900 font-semibold hover:opacity-95">Apply Now</a>
+                <a href="#apply" class="btn-primary px-6 py-3 rounded-lg font-semibold">Apply Now</a>
 <!--
                 <button id="openVideo" class="px-6 py-3 rounded-lg border border-white/40 font-semibold hover:bg-white/10">Watch Video</button>
 -->
@@ -89,7 +202,9 @@
 <section id="school" class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
         <div>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">Our School</h2>
+            <h2 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.08em] sm:text-3xl">
+                <span>Our School</span>
+            </h2>
             <p class="mt-4 text-slate-700 leading-relaxed">
                 Students have daily opportunities to engage in worship, Bible study and prayer to foster their love and trust of Christ.
                 We combine rigorous academics, bilingual education and a strong community to develop character and leadership.
@@ -101,13 +216,13 @@
             </ul>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl shadow-xl">
+        <div class="relative overflow-hidden rounded-2xl bg-brand-blue shadow-xl">
             <div id="carousel" class="flex transition-transform duration-700">
-                <img src="assets/vision.jpeg" class="w-full flex-shrink-0 object-cover" alt="Vision">
-                <img src="assets/mision.jpeg" class="w-full flex-shrink-0 object-cover" alt="Mission">
-                <img src="assets/values.jpeg" class="w-full flex-shrink-0 object-cover" alt="Values">
-                <img src="assets/instalations1.jpeg" class="w-full flex-shrink-0 object-cover" alt="Facilities 1">
-                <img src="assets/instalations2.jpeg" class="w-full flex-shrink-0 object-cover" alt="Facilities 1">
+                <img src="assets/vision.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Vision">
+                <img src="assets/mission.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Mission">
+                <img src="assets/values.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Values">
+                <img src="assets/instalations1.png" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="Facilities 1">
+                <img src="assets/instalations2.jpeg" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="Facilities 2">
 
             </div>
 
@@ -121,12 +236,15 @@
     </div>
 </section>
 
-<section id="campus2026" class="py-20 bg-slate-50">
+<section id="campus2027" class="py-20 bg-slate-50">
     <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
         <div>
-            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">New Campus 2026</h2>
+            <h2 class="font-collegiate uppercase leading-tight text-brand-blue">
+                <span class="block text-sm font-black tracking-[0.38em] text-brand-gold">New</span>
+                <span class="campus-title-main mt-1 block text-4xl font-black tracking-[0.08em] sm:text-5xl md:text-6xl">Campus 2027</span>
+            </h2>
             <p class="mt-4 text-slate-700 leading-relaxed">
-                Our new campus will be inaugurated in 2026.
+                Our new campus will be inaugurated in 2027.
             </p>
             <ul class="mt-4 list-disc pl-5 text-slate-700">
                 <li>Modern classrooms and labs</li>
@@ -136,20 +254,20 @@
         </div>
 
         <div class="relative overflow-hidden rounded-2xl shadow-xl">
-            <div id="carousel2026" class="flex transition-transform duration-700">
-                <img src="assets/campus2026_1.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 1">
-                <img src="assets/campus2026_2.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 2">
-                <img src="assets/campus2026_3.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 3">
+            <div id="carousel2027" class="flex transition-transform duration-700">
+                <img src="assets/campus2027_1.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 1">
+                <img src="assets/campus2027_2.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 2">
+                <img src="assets/campus2027_3.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 3">
             </div>
 
-            <button id="prev2026" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous slide">
+            <button id="prev2027" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous slide">
                 ‹
             </button>
-            <button id="next2026" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next slide">
+            <button id="next2027" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next slide">
                 ›
             </button>
 
-            <div id="dots2026" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+            <div id="dots2027" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
         </div>
     </div>
 </section>
@@ -161,7 +279,9 @@
 
         <div id="preschool" class="mt-12 grid md:grid-cols-2 gap-10 items-center">
             <div>
-                <h3 class="text-2xl font-extrabold text-brand-red underline underline-offset-4">PRESCHOOL</h3>
+                <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.08em] sm:text-3xl">
+                    <span>Preschool</span>
+                </h3>
                 <p class="mt-3 text-slate-700">
                     Our preschool program offers a nurturing environment where children grow in faith, knowledge, and life skills.
                     We combine the <strong>Montessori method</strong> with real-life experiences, guiding children to discover the
@@ -205,7 +325,9 @@
         <div id="elementary" class="mt-16 grid md:grid-cols-2 gap-10 items-center">
             <img src="assets/img2.png" class="rounded-xl shadow w-full object-cover order-2 md:order-1" alt="Elementary students learning">
             <div class="order-1 md:order-2">
-                <h3 class="text-2xl font-extrabold text-brand-red underline underline-offset-4">ELEMENTARY</h3>
+                <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.08em] sm:text-3xl">
+                    <span>Elementary</span>
+                </h3>
                 <p class="mt-3 text-slate-700">
                     Our elementary program provides children with a strong academic foundation rooted in biblical truth while connecting classroom learning to the real world.
                     We combine <strong>traditional teaching methods</strong> with meaningful life experiences so students grow in wisdom, character, and faith.
@@ -245,7 +367,9 @@
 
         <div id="middle" class="mt-16 grid md:grid-cols-2 gap-10 items-center">
             <div>
-                <h3 class="text-2xl font-extrabold text-brand-red underline underline-offset-4">MIDDLE SCHOOL</h3>
+                <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.08em] sm:text-3xl">
+                    <span>Middle School</span>
+                </h3>
                 <p class="mt-3 text-slate-700">
                     Our middle school program is rooted in academic excellence, Christian faith, and real-life learning.
                     We seek to prepare students not only for success in their studies, but also for meaningful lives
@@ -293,7 +417,9 @@
         <div id="high" class="mt-16 grid md:grid-cols-2 gap-10 items-center">
             <img src="assets/img6.png" class="rounded-xl shadow w-full object-cover order-2 md:order-1" alt="">
             <div class="order-1 md:order-2">
-                <h3 class="text-2xl font-extrabold text-brand-red underline underline-offset-4">HIGH SCHOOL</h3>
+                <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.08em] sm:text-3xl">
+                    <span>High School</span>
+                </h3>
                 <p class="mt-3 text-slate-700">
                     Our high school program is designed to equip students with a strong academic foundation, deep faith, and practical life skills.
                     We prepare young men and women not only for college and careers, but also for a life of purpose, service, and leadership in Christ.
@@ -347,10 +473,15 @@
         <!-- DBU Short-Term Courses -->
         <div class="mt-12 grid md:grid-cols-2 gap-10 items-center">
             <div>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-4">
                     <!-- Logo DBU -->
-                    <img src="assets/logou.jpeg" alt="Dallas Baptist University" class="h-20 w-auto">
-                    <h3 class="text-2xl font-extrabold text-brand-red">Dallas Baptist University</h3>
+                    <img src="assets/logou.jpeg" alt="Dallas Baptist University" class="h-20 w-auto shrink-0">
+                    <div>
+                        <span class="title-kicker">University Experience</span>
+                        <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.06em] sm:text-3xl">
+                            <span>Dallas Baptist University</span>
+                        </h3>
+                    </div>
                 </div>
 
                 <p class="mt-3 text-slate-700">
@@ -401,7 +532,10 @@
             </div>
 
             <div class="order-1 md:order-2">
-                <h3 class="text-2xl font-extrabold text-brand-red">Washington, D.C. Trip</h3>
+                <span class="title-kicker">Cultural Learning Trip</span>
+                <h3 class="section-title-badge font-collegiate text-2xl font-black uppercase tracking-[0.06em] sm:text-3xl">
+                    <span>Washington, D.C. Trip</span>
+                </h3>
                 <p class="mt-3 text-slate-700">
                     A trip to Washington, D.C. offers ICS students a unique opportunity to connect classroom learning with
                     real-world experiences. By visiting national landmarks, government buildings, and museums, students gain
@@ -490,7 +624,7 @@
             <p class="mt-3 text-white/90">Schedule a tour and experience our classrooms, labs and sports areas.</p>
         </div>
         <div class="flex gap-3 md:justify-end">
-            <a href="#apply" class="px-6 py-3 rounded-lg bg-brand-gold text-slate-900 font-semibold hover:opacity-95">Start Application</a>
+            <a href="#apply" class="btn-primary px-6 py-3 rounded-lg font-semibold">Start Application</a>
             <a href="#contact" class="px-6 py-3 rounded-lg border border-white/40 font-semibold hover:bg-white/10">Inquire</a>
         </div>
     </div>
@@ -509,8 +643,8 @@
                     <option selected disabled value="">Interest (Grade Level)</option>
                     <option>Preschool</option>
                     <option>Elementary</option>
-                    <option>Middle</option>
-                    <option>High</option>
+                    <option>Middle School</option>
+                    <option>High School</option>
                 </select>
 
                 <button id="applyBtn" type="submit" class="mt-2 bg-brand-blue text-white font-semibold rounded-md px-4 py-2 hover:opacity-95">
@@ -717,10 +851,10 @@
     }
 
     initCarousel({
-        trackId: "carousel2026",
-        prevId: "prev2026",
-        nextId: "next2026",
-        dotsId: "dots2026",
+        trackId: "carousel2027",
+        prevId: "prev2027",
+        nextId: "next2027",
+        dotsId: "dots2027",
         intervalMs: 5000
     });
 
