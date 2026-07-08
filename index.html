@@ -140,7 +140,7 @@
             <a href="#" class="flex min-w-0 items-center">
                 <img src="assets/logo_nav.png" class="h-20 w-auto sm:h-24 shrink-0" alt="ICS Guatemala">
             </a>
-            <nav class="hidden lg:flex items-center gap-4 text-sm font-semibold xl:gap-6 xl:text-base">
+            <nav class="hidden lg:ml-8 lg:flex items-center gap-4 text-sm font-semibold xl:ml-12 xl:gap-6 xl:text-base">
                 <a href="#home" class="hover:text-brand-blue">Home</a>
                 <a href="#school" class="hover:text-brand-blue">Our School</a>
                 <a href="#levels" class="hover:text-brand-blue">Academic Offer</a>
@@ -150,7 +150,7 @@
                 <a href="#teaching-opportunities" class="hover:text-brand-blue">Teaching Opportunities</a>
                 <a href="#visit" class="hover:text-brand-blue">Visit</a>
                 <a href="#contact" class="hover:text-brand-blue">Contact</a>
-                <a href="#apply" class="btn-primary px-3 py-1.5 rounded-md font-semibold">Apply</a>
+                <a href="#apply" class="btn-primary px-5 py-1.5 rounded-md font-semibold">Apply</a>
             </nav>
             <button id="menuBtn" class="lg:hidden p-2 rounded-md border hover:bg-slate-50" aria-label="menu">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
@@ -583,16 +583,77 @@
         <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">Gallery</h2>
         <p class="mt-2 text-slate-600">Life at ICS — kids playing, learning and growing.</p>
 
-        <div class="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-4 [column-fill:_balance]">
-            <img src="assets/img1.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img7.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img8.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img9.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img10.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img12.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img13.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img14.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
-            <img src="assets/img15.png" class="mb-4 w-full rounded-xl shadow cursor-pointer gallery-item" alt="">
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                <div class="relative bg-brand-blue">
+                    <div id="carouselInventions" class="flex transition-transform duration-700">
+                        <img src="assets/gallery/Inventions/Img32.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 1">
+                        <img src="assets/gallery/Inventions/img33.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 2">
+                        <img src="assets/gallery/Inventions/img34.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 3">
+                    </div>
+                    <button id="prevInventions" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Inventions slide">‹</button>
+                    <button id="nextInventions" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Inventions slide">›</button>
+                    <div id="dotsInventions" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-collegiate text-lg font-black uppercase tracking-[0.08em] text-brand-blue">Inventions</h3>
+                </div>
+            </article>
+
+            <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                <div class="relative bg-brand-blue">
+                    <div id="carouselLegos" class="flex transition-transform duration-700">
+                        <img src="assets/gallery/Legos/Lego.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 1">
+                        <img src="assets/gallery/Legos/Lego2.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 2">
+                        <img src="assets/gallery/Legos/Legos1.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 3">
+                    </div>
+                    <button id="prevLegos" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Legos slide">‹</button>
+                    <button id="nextLegos" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Legos slide">›</button>
+                    <div id="dotsLegos" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-collegiate text-lg font-black uppercase tracking-[0.08em] text-brand-blue">Legos</h3>
+                </div>
+            </article>
+
+            <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                <div class="relative bg-brand-blue">
+                    <div id="carouselSoccer" class="flex transition-transform duration-700">
+                        <img src="assets/gallery/soccer/soccer.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 1">
+                        <img src="assets/gallery/soccer/soccer1.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 2">
+                        <img src="assets/gallery/soccer/soccer2.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 3">
+                        <img src="assets/gallery/soccer/soccer3.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 4">
+                        <img src="assets/gallery/soccer/soccer4.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 5">
+                        <img src="assets/gallery/soccer/soccer5.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 6">
+                        <img src="assets/gallery/soccer/soccer6.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 7">
+                    </div>
+                    <button id="prevSoccer" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Soccer slide">‹</button>
+                    <button id="nextSoccer" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Soccer slide">›</button>
+                    <div id="dotsSoccer" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-collegiate text-lg font-black uppercase tracking-[0.08em] text-brand-blue">Soccer</h3>
+                </div>
+            </article>
+
+            <img src="assets/gallery/Graduates.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Graduates">
+            <img src="assets/gallery/Graduates1.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Graduates 1">
+            <img src="assets/gallery/img11.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 11">
+            <img src="assets/gallery/img16.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 16">
+            <img src="assets/gallery/img17.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 17">
+            <img src="assets/gallery/img25.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 25">
+            <img src="assets/gallery/img26.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 26">
+            <img src="assets/gallery/img27.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 27">
+            <img src="assets/gallery/img28.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 28">
+            <img src="assets/gallery/Img29.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 29">
+            <img src="assets/gallery/img30.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 30">
+            <img src="assets/gallery/img31.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 31">
+            <img src="assets/gallery/img32.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 32">
+            <img src="assets/gallery/img33.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="ICS gallery 33">
+            <img src="assets/gallery/theater.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Theater">
+            <img src="assets/gallery/theater1.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Theater 1">
+            <img src="assets/gallery/theater2.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Theater 2">
+            <img src="assets/gallery/theater3.jpeg" class="gallery-item h-80 w-full cursor-pointer rounded-2xl bg-brand-blue object-contain shadow-sm ring-1 ring-slate-200" alt="Theater 3">
         </div>
     </div>
 </section>
@@ -1010,9 +1071,35 @@
         intervalMs: 5000
     });
 
+    initCarousel({
+        trackId: "carouselInventions",
+        prevId: "prevInventions",
+        nextId: "nextInventions",
+        dotsId: "dotsInventions",
+        intervalMs: 5000
+    });
+
+    initCarousel({
+        trackId: "carouselLegos",
+        prevId: "prevLegos",
+        nextId: "nextLegos",
+        dotsId: "dotsLegos",
+        intervalMs: 5000
+    });
+
+    initCarousel({
+        trackId: "carouselSoccer",
+        prevId: "prevSoccer",
+        nextId: "nextSoccer",
+        dotsId: "dotsSoccer",
+        intervalMs: 5000
+    });
+
 </script>
 </body>
 </html>
+
+
 
 
 
