@@ -15,13 +15,14 @@
                     },
                     fontFamily: {
                         sans: ["Inter","system-ui","Segoe UI","Roboto","Helvetica","Arial"],
+                        nav: ["Poppins","Inter","system-ui","sans-serif"],
                         collegiate: ["Roboto Slab","Georgia","serif"]
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Slab:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@500;600;700&family=Roboto+Slab:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
         html {
             scroll-behavior: smooth;
@@ -164,6 +165,120 @@
             box-shadow: 0 18px 36px rgba(15,23,42,.18);
         }
 
+        .carousel-frame {
+            height: 18rem;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 20px 35px rgba(15,23,42,.18);
+        }
+
+        @media (min-width: 768px) {
+            .carousel-frame {
+                height: 24rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .carousel-frame {
+                height: 430px;
+            }
+        }
+
+        .gallery-carousel-frame {
+            height: 20rem;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .carousel-track {
+            height: 100%;
+            transition-timing-function: ease-in-out;
+        }
+
+        .carousel-image {
+            display: block;
+            width: 100%;
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            background-color: #fff;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .carousel-photo {
+            object-fit: cover;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            display: inline-flex;
+            width: 2.5rem;
+            height: 2.5rem;
+            transform: translateY(-50%);
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: rgba(255,255,255,.86);
+            color: #0a4f8f;
+            box-shadow: 0 10px 22px rgba(15,23,42,.18);
+            transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+            z-index: 10;
+        }
+
+        .carousel-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.04);
+            box-shadow: 0 14px 28px rgba(15,23,42,.22);
+        }
+
+        .carousel-control.prev {
+            left: .75rem;
+        }
+
+        .carousel-control.next {
+            right: .75rem;
+        }
+
+        .carousel-frame > button[id^="prev"],
+        .carousel-frame > button[id^="next"] {
+            position: absolute;
+            top: 50%;
+            display: inline-flex;
+            width: 2.5rem;
+            height: 2.5rem;
+            transform: translateY(-50%);
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background: rgba(255,255,255,.86);
+            color: #0a4f8f;
+            box-shadow: 0 10px 22px rgba(15,23,42,.18);
+            transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+            z-index: 10;
+        }
+
+        .carousel-frame > button[id^="prev"]:hover,
+        .carousel-frame > button[id^="next"]:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.04);
+            box-shadow: 0 14px 28px rgba(15,23,42,.22);
+        }
+
+        .carousel-frame > button[id^="prev"] {
+            left: .75rem;
+        }
+
+        .carousel-frame > button[id^="next"] {
+            right: .75rem;
+        }
+
+        .gallery-item.bg-brand-blue {
+            background: #fff;
+        }
+
         .social-link {
             position: relative;
             overflow: hidden;
@@ -200,6 +315,59 @@
 
         header {
             animation: headerDrop .55s ease both;
+        }
+
+        .nav-link {
+            position: relative;
+            padding: .75rem .125rem;
+            color: #0B2344;
+            font-family: "Poppins", "Inter", system-ui, sans-serif;
+            font-size: clamp(.92rem, 1.08vw, 1.125rem);
+            font-weight: 500;
+            letter-spacing: .01em;
+            line-height: 1.2;
+            white-space: nowrap;
+            transition: color .3s ease;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: .25rem;
+            height: 3px;
+            width: 0;
+            border-radius: 999px;
+            background: #D8A528;
+            transition: width .3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: #D8A528;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            width: 100%;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            border-radius: .85rem;
+            padding: .8rem 1rem;
+            color: #0B2344;
+            font-family: "Poppins", "Inter", system-ui, sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color .2s ease, color .2s ease, padding-left .2s ease;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.is-active {
+            background: rgba(216,165,40,.1);
+            color: #D8A528;
+            padding-left: 1.25rem;
         }
 
         @keyframes heroRise {
@@ -250,39 +418,39 @@
 </head>
 <body class="font-sans text-slate-800 bg-white">
 
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
     <div class="max-w-7xl mx-auto px-4">
-        <div class="h-24 flex items-center justify-between">
-            <a href="#" class="flex min-w-0 items-center">
-                <img src="assets/logo_nav.png" class="h-20 w-auto sm:h-24 shrink-0" alt="ICS Guatemala">
+        <div class="min-h-24 flex items-center justify-between gap-6 py-2">
+            <a href="#" class="flex min-w-0 shrink-0 items-center rounded-2xl bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200/70 transition hover:shadow-md">
+                <img src="assets/logo_nav.png" class="h-20 w-52 shrink-0 object-contain sm:h-24 sm:w-60" alt="ICS Guatemala">
             </a>
-            <nav class="hidden lg:ml-8 lg:flex items-center gap-4 text-sm font-semibold xl:ml-12 xl:gap-6 xl:text-base">
-                <a href="#home" class="hover:text-brand-blue">Home</a>
-                <a href="#school" class="hover:text-brand-blue">Our School</a>
-                <a href="#levels" class="hover:text-brand-blue">Academic Offer</a>
-                <a href="#testimonials" class="hover:text-brand-blue">Testimonials</a>
-                <a href="#gallery" class="hover:text-brand-blue">Gallery</a>
-                <a href="#opportunities" class="hover:text-brand-blue">Opportunities</a>
-                <a href="#teaching-opportunities" class="hover:text-brand-blue">Teaching Opportunities</a>
-                <a href="#visit" class="hover:text-brand-blue">Visit</a>
-                <a href="#contact" class="hover:text-brand-blue">Contact</a>
-                <a href="#apply" class="btn-primary px-5 py-1.5 rounded-md font-semibold">Apply</a>
+            <nav class="hidden items-center gap-5 xl:flex">
+                <a href="#home" class="nav-link is-active">Home</a>
+                <a href="#school" class="nav-link">Our School</a>
+                <a href="#levels" class="nav-link">Academic Offer</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#opportunities" class="nav-link">Opportunities</a>
+                <a href="#teaching-opportunities" class="nav-link">Teaching Opportunities</a>
+                <a href="#visit" class="nav-link">Visit</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#apply" class="btn-primary px-5 py-2 rounded-md font-semibold">Apply</a>
             </nav>
-            <button id="menuBtn" class="lg:hidden p-2 rounded-md border hover:bg-slate-50" aria-label="menu">
+            <button id="menuBtn" class="rounded-full border border-slate-200 p-3 text-[#0B2344] shadow-sm transition hover:border-[#D8A528]/50 hover:bg-[#D8A528]/10 hover:text-[#D8A528] xl:hidden" aria-label="menu">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
             </button>
         </div>
-        <div id="mobileNav" class="lg:hidden hidden border-t pb-4">
-            <a href="#home" class="block py-3 font-semibold">Home</a>
-            <a href="#school" class="block py-3 font-semibold">Our School</a>
-            <a href="#levels" class="block py-3 font-semibold">Academic Offer</a>
-            <a href="#testimonials" class="block py-3 font-semibold">Testimonials</a>
-            <a href="#gallery" class="block py-3 font-semibold">Gallery</a>
-            <a href="#opportunities" class="block py-3 font-semibold">Opportunities</a>
-            <a href="#teaching-opportunities" class="block py-3 font-semibold">Teaching Opportunities</a>
-            <a href="#visit" class="block py-3 font-semibold">Visit</a>
-            <a href="#contact" class="hover:text-brand-blue">Contact</a>
-            <a href="#apply" class="btn-primary mt-2 w-full px-4 py-2 rounded-md font-semibold">Apply</a>
+        <div id="mobileNav" class="hidden border-t border-slate-200/80 pb-5 pt-3 xl:hidden">
+            <a href="#home" class="mobile-nav-link is-active">Home</a>
+            <a href="#school" class="mobile-nav-link">Our School</a>
+            <a href="#levels" class="mobile-nav-link">Academic Offer</a>
+            <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+            <a href="#gallery" class="mobile-nav-link">Gallery</a>
+            <a href="#opportunities" class="mobile-nav-link">Opportunities</a>
+            <a href="#teaching-opportunities" class="mobile-nav-link">Teaching Opportunities</a>
+            <a href="#visit" class="mobile-nav-link">Visit</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <a href="#apply" class="btn-primary mt-3 w-full px-5 py-3 rounded-md font-semibold">Apply</a>
         </div>
     </div>
 </header>
@@ -331,20 +499,20 @@
             </ul>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl bg-brand-blue shadow-xl">
-            <div id="carousel" class="flex transition-transform duration-700">
-                <img src="assets/vision.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Vision">
-                <img src="assets/mission.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Mission">
-                <img src="assets/values.png" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="Values">
-                <img src="assets/instalations1.png" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="Facilities 1">
-                <img src="assets/instalations2.jpeg" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="Facilities 2">
+        <div class="carousel-frame relative overflow-hidden rounded-2xl shadow-xl">
+            <div id="carousel" class="carousel-track flex transition-transform duration-700">
+                <img src="assets/vision.png" class="carousel-image" alt="Vision">
+                <img src="assets/mission.png" class="carousel-image" alt="Mission">
+                <img src="assets/values.png" class="carousel-image" alt="Values">
+                <img src="assets/instalations1.png" class="carousel-image" alt="Facilities 1">
+                <img src="assets/instalations2.jpeg" class="carousel-image" alt="Facilities 2">
 
             </div>
 
-            <button id="prevBtn" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow">
+            <button id="prevBtn" class="carousel-control prev" aria-label="Previous slide">
                 ‹
             </button>
-            <button id="nextBtn" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow">
+            <button id="nextBtn" class="carousel-control next" aria-label="Next slide">
                 ›
             </button>
         </div>
@@ -368,17 +536,17 @@
             </ul>
         </div>
 
-        <div class="relative overflow-hidden rounded-2xl shadow-xl">
-            <div id="carousel2027" class="flex transition-transform duration-700">
-                <img src="assets/campus2027_1.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 1">
-                <img src="assets/campus2027_2.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 2">
-                <img src="assets/campus2027_3.jpeg" class="w-full flex-shrink-0 object-cover" alt="New Campus render 3">
+        <div class="carousel-frame relative overflow-hidden rounded-2xl shadow-xl">
+            <div id="carousel2027" class="carousel-track flex transition-transform duration-700">
+                <img src="assets/campus2027_1.jpeg" class="carousel-image" alt="New Campus render 1">
+                <img src="assets/campus2027_2.jpeg" class="carousel-image" alt="New Campus render 2">
+                <img src="assets/campus2027_3.jpeg" class="carousel-image" alt="New Campus render 3">
             </div>
 
-            <button id="prev2027" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous slide">
+            <button id="prev2027" class="carousel-control prev" aria-label="Previous slide">
                 ‹
             </button>
-            <button id="next2027" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next slide">
+            <button id="next2027" class="carousel-control next" aria-label="Next slide">
                 ›
             </button>
 
@@ -600,6 +768,7 @@
                 </div>
 
                 <p class="mt-3 text-slate-700">
+                    Through ICS Guatemala's partnership with Dallas Baptist University, our students have access to exclusive university experience opportunities designed specifically for high school students.
                     Dallas Baptist University offers <strong>short-term courses for high school students</strong>.
                     Students <strong>stay on campus for a week</strong> and experience daily university life, participating
                     in <strong>academics</strong> and <strong>student life</strong> during their stay.
@@ -617,11 +786,11 @@
             </div>
 
             <!-- Imagen/galería DBU (cambia por tus fotos si tienes) -->
-            <div class="relative overflow-hidden rounded-2xl bg-brand-blue shadow-xl">
-                <div id="carouselDBU" class="flex transition-transform duration-700">
-                    <img src="assets/img18.jpg" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="DBU campus life 1">
-                    <img src="assets/img19.jpeg" class="aspect-[4/3] w-full flex-shrink-0 object-contain" alt="DBU campus life 2">
-                    <img src="assets/img24.jpg" class="aspect-[4/3] w-full flex-shrink-0 object-cover" alt="DBU campus life 3">
+            <div class="carousel-frame relative overflow-hidden rounded-2xl shadow-xl">
+                <div id="carouselDBU" class="carousel-track flex transition-transform duration-700">
+                    <img src="assets/img18.jpg" class="carousel-image" alt="DBU campus life 1">
+                    <img src="assets/img19.jpeg" class="carousel-image" alt="DBU campus life 2">
+                    <img src="assets/img24.jpg" class="carousel-image" alt="DBU campus life 3">
                 </div>
 
                 <button id="prevDBU" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/70 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous slide">‹</button>
@@ -632,13 +801,13 @@
 
         <!-- Washington, D.C. Trip -->
         <div class="mt-16 grid md:grid-cols-2 gap-10 items-center">
-            <div class="relative overflow-hidden rounded-2xl shadow-xl order-2 md:order-1">
-                <div id="carouselDC" class="flex transition-transform duration-700">
-                    <img src="assets/img23.jpeg" class="w-full flex-shrink-0 object-cover" alt="DBU campus life 3">
-                    <img src="assets/img23.jpeg" class="w-full flex-shrink-0 object-cover" alt="Washington D.C. trip 1">
-                    <img src="assets/img22.jpeg" class="w-full flex-shrink-0 object-cover" alt="Washington D.C. trip 2">
-                    <img src="assets/img21.jpeg" class="w-full flex-shrink-0 object-cover" alt="Washington D.C. trip 3">
-                    <img src="assets/img20.jpeg" class="w-full flex-shrink-0 object-cover" alt="Washington D.C. trip 4">
+            <div class="carousel-frame relative overflow-hidden rounded-2xl shadow-xl order-2 md:order-1">
+                <div id="carouselDC" class="carousel-track flex transition-transform duration-700">
+                    <img src="assets/img23.jpeg" class="carousel-image" alt="DBU campus life 3">
+                    <img src="assets/img23.jpeg" class="carousel-image" alt="Washington D.C. trip 1">
+                    <img src="assets/img22.jpeg" class="carousel-image" alt="Washington D.C. trip 2">
+                    <img src="assets/img21.jpeg" class="carousel-image" alt="Washington D.C. trip 3">
+                    <img src="assets/img20.jpeg" class="carousel-image" alt="Washington D.C. trip 4">
 
                 </div>
 
@@ -701,11 +870,11 @@
 
         <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                <div class="relative bg-brand-blue">
-                    <div id="carouselInventions" class="flex transition-transform duration-700">
-                        <img src="assets/gallery/Inventions/Img32.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 1">
-                        <img src="assets/gallery/Inventions/img33.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 2">
-                        <img src="assets/gallery/Inventions/img34.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Inventions project 3">
+                <div class="carousel-frame gallery-carousel-frame relative">
+                    <div id="carouselInventions" class="carousel-track flex transition-transform duration-700">
+                        <img src="assets/gallery/Inventions/Img32.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Inventions project 1">
+                        <img src="assets/gallery/Inventions/img33.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Inventions project 2">
+                        <img src="assets/gallery/Inventions/img34.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Inventions project 3">
                     </div>
                     <button id="prevInventions" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Inventions slide">‹</button>
                     <button id="nextInventions" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Inventions slide">›</button>
@@ -717,11 +886,11 @@
             </article>
 
             <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                <div class="relative bg-brand-blue">
-                    <div id="carouselLegos" class="flex transition-transform duration-700">
-                        <img src="assets/gallery/Legos/Lego.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 1">
-                        <img src="assets/gallery/Legos/Lego2.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 2">
-                        <img src="assets/gallery/Legos/Legos1.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Legos activity 3">
+                <div class="carousel-frame gallery-carousel-frame relative">
+                    <div id="carouselLegos" class="carousel-track flex transition-transform duration-700">
+                        <img src="assets/gallery/Legos/Lego.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Legos activity 1">
+                        <img src="assets/gallery/Legos/Lego2.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Legos activity 2">
+                        <img src="assets/gallery/Legos/Legos1.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Legos activity 3">
                     </div>
                     <button id="prevLegos" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Legos slide">‹</button>
                     <button id="nextLegos" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Legos slide">›</button>
@@ -733,15 +902,15 @@
             </article>
 
             <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                <div class="relative bg-brand-blue">
-                    <div id="carouselSoccer" class="flex transition-transform duration-700">
-                        <img src="assets/gallery/soccer/soccer.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 1">
-                        <img src="assets/gallery/soccer/soccer1.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 2">
-                        <img src="assets/gallery/soccer/soccer2.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 3">
-                        <img src="assets/gallery/soccer/soccer3.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 4">
-                        <img src="assets/gallery/soccer/soccer4.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 5">
-                        <img src="assets/gallery/soccer/soccer5.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 6">
-                        <img src="assets/gallery/soccer/soccer6.jpeg" class="gallery-item h-80 w-full flex-shrink-0 cursor-pointer object-contain" alt="Soccer activity 7">
+                <div class="carousel-frame gallery-carousel-frame relative">
+                    <div id="carouselSoccer" class="carousel-track flex transition-transform duration-700">
+                        <img src="assets/gallery/soccer/soccer.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 1">
+                        <img src="assets/gallery/soccer/soccer1.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 2">
+                        <img src="assets/gallery/soccer/soccer2.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 3">
+                        <img src="assets/gallery/soccer/soccer3.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 4">
+                        <img src="assets/gallery/soccer/soccer4.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 5">
+                        <img src="assets/gallery/soccer/soccer5.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 6">
+                        <img src="assets/gallery/soccer/soccer6.jpeg" class="gallery-item carousel-image cursor-pointer" alt="Soccer activity 7">
                     </div>
                     <button id="prevSoccer" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Previous Soccer slide">‹</button>
                     <button id="nextSoccer" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-blue p-2 rounded-full shadow" aria-label="Next Soccer slide">›</button>
