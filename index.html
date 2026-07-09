@@ -436,7 +436,7 @@
                 <a href="#contact" class="nav-link">Contact</a>
                 <a href="#apply" class="btn-primary px-5 py-2 rounded-md font-semibold">Apply</a>
             </nav>
-            <button id="menuBtn" class="rounded-full border border-slate-200 p-3 text-[#0B2344] shadow-sm transition hover:border-[#D8A528]/50 hover:bg-[#D8A528]/10 hover:text-[#D8A528] xl:hidden" aria-label="menu">
+            <button id="menuBtn" class="rounded-full border border-slate-200 p-3 text-[#0B2344] shadow-sm transition hover:border-[#D8A528]/50 hover:bg-[#D8A528]/10 hover:text-[#D8A528] xl:hidden" type="button" aria-label="menu" aria-controls="mobileNav" aria-expanded="false">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
             </button>
         </div>
@@ -1232,7 +1232,19 @@
 
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
-    menuBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+    function setMobileNavOpen(isOpen) {
+        mobileNav?.classList.toggle('hidden', !isOpen);
+        menuBtn?.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuBtn?.addEventListener('click', () => {
+        setMobileNavOpen(mobileNav?.classList.contains('hidden') ?? false);
+    });
+
+    document.querySelectorAll('#mobileNav a').forEach((link) => {
+        link.addEventListener('click', () => setMobileNavOpen(false));
+    });
 
     const openVideo = document.getElementById('openVideo');
     const videoModal = document.getElementById('videoModal');
